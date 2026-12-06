@@ -31,9 +31,9 @@
     "node": ">=24"
   },
   "peerDependencies": {
-    "@plasius/react-state": "^1.2.23",
-    "@plasius/schema": "^1.5.1",
-    "@plasius/translations": "^1.0.30",
+    "@plasius/react-state": "^1.2.25",
+    "@plasius/schema": "^1.5.7",
+    "@plasius/translations": "^1.0.31",
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19"
   },
@@ -43,9 +43,9 @@
     }
   },
   "devDependencies": {
-    "@plasius/react-state": "^1.2.23",
-    "@plasius/schema": "^1.5.1",
-    "@plasius/translations": "^1.0.30",
+    "@plasius/react-state": "^1.2.25",
+    "@plasius/schema": "^1.5.7",
+    "@plasius/translations": "^1.0.31",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
