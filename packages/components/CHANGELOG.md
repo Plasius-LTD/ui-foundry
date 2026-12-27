@@ -15,7 +15,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Show how to connect a labelled FoundryButton to a save handler.
 
 - **Security**
   - (placeholder)

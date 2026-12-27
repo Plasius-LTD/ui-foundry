@@ -24,8 +24,23 @@ npm install @plasius/ui-foundry-core
 
 ## Usage
 
-```ts
-import { /* ... */ } from "@plasius/ui-foundry-core";
+Place this button inside an `AnalyticsProvider` to send the event to its
+adapter. Without an adapter, clicking the button sends nothing.
+
+```tsx
+import { useAnalytics } from "@plasius/ui-foundry-core";
+
+export function HelpButton() {
+  const { track } = useAnalytics();
+  return (
+    <button
+      type="button"
+      onClick={() => track({ name: "help_clicked", props: { source: "menu" } })}
+    >
+      Help
+    </button>
+  );
+}
 ```
 
 ---

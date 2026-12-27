@@ -47,7 +47,7 @@ import {
 
 const analytics: AnalyticsAdapter = {
   track(event) {
-    console.log(event.name, event.properties);
+    console.log(event.name, event.props);
   },
 };
 
@@ -61,7 +61,7 @@ export function ExamplePanel() {
           onClick={() =>
             analytics.track({
               name: "ui_foundry_launch_runbook_clicked",
-              properties: { surface: "example-panel" },
+              props: { surface: "example-panel" },
             })
           }
         />
