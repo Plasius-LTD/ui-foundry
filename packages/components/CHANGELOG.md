@@ -15,6 +15,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.1.5] - 2026-12-27
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Show how to connect a labelled FoundryButton to a save handler.
 
 - **Security**
@@ -107,8 +121,9 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/ui-foundry/compare/ui-foundry-components-v0.1.4...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/ui-foundry/compare/ui-foundry-components-v0.1.5...HEAD
 [0.1.1]: https://github.com/Plasius-LTD/ui-foundry/releases/tag/ui-foundry-components-v0.1.1
 [0.1.2]: https://github.com/Plasius-LTD/ui-foundry/releases/tag/ui-foundry-components-v0.1.2
 [0.1.3]: https://github.com/Plasius-LTD/ui-foundry/releases/tag/ui-foundry-components-v0.1.3
 [0.1.4]: https://github.com/Plasius-LTD/ui-foundry/releases/tag/ui-foundry-components-v0.1.4
+[0.1.5]: https://github.com/Plasius-LTD/ui-foundry/releases/tag/ui-foundry-components-v0.1.5
