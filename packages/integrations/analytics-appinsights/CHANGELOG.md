@@ -15,7 +15,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Import analytics from the public Core entry and demonstrate an in-memory client.
 
 - **Security**
   - (placeholder)

@@ -24,8 +24,12 @@ npm install @plasius/ui-foundry-components
 
 ## Usage
 
-```ts
-import { /* ... */ } from "@plasius/ui-foundry-components";
+```tsx
+import { FoundryButton } from "@plasius/ui-foundry-components";
+
+export function SaveButton({ onSave }: { onSave: () => void }) {
+  return <FoundryButton label="Save" tone="primary" onClick={onSave} />;
+}
 ```
 
 ## Player System primitives

@@ -43,43 +43,40 @@ npm install @microsoft/applicationinsights-web
 
 ## 🚀 Usage
 
+After your app obtains consent and initializes its client with
+`loadAppInsights()`, wrap the checkout screen in this provider. Pass the
+initialized client as `client` and the screen as `children`.
+
 ```tsx
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { ApplicationInsights } from "@microsoft/applicationinsights-web";
-import { AnalyticsProvider } from "@plasius/ui-foundry-core/analytics/context";
-import { createAppInsightsAdapter } from "@plasius/ui-foundry-analytics-appinsights";
-import { App } from "./App";
+import { useMemo, type ReactNode } from "react";
+import { AnalyticsProvider } from "@plasius/ui-foundry-core";
+import {
+  createAppInsightsAdapter,
+  type AppInsightsClient,
+} from "@plasius/ui-foundry-analytics-appinsights";
 
-// 1. Create and configure the App Insights client
-const appInsights = new ApplicationInsights({
-  config: {
-    connectionString: import.meta.env.VITE_APPINSIGHTS_CONNECTION_STRING,
-    enableAutoRouteTracking: true,
-  },
-});
-appInsights.loadAppInsights();
-
-// 2. Create the adapter
-const adapter = createAppInsightsAdapter(appInsights);
-
-// 3. Provide it at the root
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <AnalyticsProvider adapter={adapter}>
-    <App />
-  </AnalyticsProvider>
-);
+export function CheckoutAnalytics({
+  client,
+  children,
+}: {
+  client: AppInsightsClient;
+  children: ReactNode;
+}) {
+  const adapter = useMemo(() => createAppInsightsAdapter(client), [client]);
+  return <AnalyticsProvider adapter={adapter}>{children}</AnalyticsProvider>;
+}
 ```
 
 **Tracking in a component:**
 
 ```tsx
-import { useAnalytics } from "@plasius/ui-foundry-core/analytics/context";
+import { useAnalytics } from "@plasius/ui-foundry-core";
 
 export function CheckoutButton() {
   const { track } = useAnalytics();
   return (
     <button
+      type="button"
       onClick={() =>
         track({ name: "checkout_clicked", props: { source: "header" } })
       }
@@ -103,18 +100,21 @@ Run them locally with:
 npm test -w @plasius/ui-foundry-analytics-appinsights
 ```
 
-Example from the test suite:
+To inspect the event locally, use an in-memory client. This example records
+one event without starting the SDK or contacting Azure.
 
 ```ts
-const fake = {
-  trackEvent: vi.fn(),
-  setAuthenticatedUserContext: vi.fn(),
-};
+import type { AnalyticsEvent } from "@plasius/ui-foundry-core";
+import { createAppInsightsAdapter } from "@plasius/ui-foundry-analytics-appinsights";
 
-const adapter = createAppInsightsAdapter(fake);
+export const events: AnalyticsEvent[] = [];
+const adapter = createAppInsightsAdapter({
+  trackEvent({ name }, props) {
+    events.push({ name, props });
+  },
+});
 
-adapter.track({ name: "demo", props: { a: 1 } });
-expect(fake.trackEvent).toHaveBeenCalledWith({ name: "demo" }, { a: 1 });
+adapter.track({ name: "demo", props: { source: "header" } });
 ```
 
 ---
